@@ -9,12 +9,12 @@ import {
   SlideConflict,
   SlideValueProp,
   SlideCanvas,
-  SlideCustomerArc,
-  SlideInflection,
-  SlideProof,
+  SlideJourney,
+  SlideTurningPoint,
+  SlideMetrics,
   SlideKPIs,
   SlideLifecycle,
-  SlideMeasurable,
+  SlideClose,
   SlideConclusion,
 } from "@/components/slides"
 
@@ -24,12 +24,12 @@ const slideComponents = [
   SlideConflict,
   SlideValueProp,
   SlideCanvas,
-  SlideCustomerArc,
-  SlideInflection,
-  SlideProof,
+  SlideJourney,
+  SlideTurningPoint,
+  SlideMetrics,
   SlideKPIs,
   SlideLifecycle,
-  SlideMeasurable,
+  SlideClose,
   SlideConclusion,
 ]
 
