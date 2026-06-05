@@ -1,791 +1,894 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Heart, Target, Users, TrendingUp, Sparkles, ArrowRight, CheckCircle2, Zap, Shield, Star } from "lucide-react"
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
+      staggerChildren: 0.12,
+      delayChildren: 0.1,
     },
   },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: { duration: 0.5, ease: "easeOut" },
   },
 }
 
+// Slide 1: Hero
 export function SlideHero() {
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="text-center max-w-4xl mx-auto">
-        <p className="text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] uppercase text-muted-foreground mb-4 sm:mb-6">
-          Business Intelligence & Analytics · MBA
-        </p>
-        
-        <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold text-foreground mb-4 sm:mb-6 tracking-tight">
-          HappyPaws
-        </h1>
-        
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background with gradient and decorative elements */}
+      <div className="absolute inset-0 bg-gradient-hero" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      
+      {/* Decorative circles */}
+      <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
+      <div className="absolute bottom-20 left-20 w-96 h-96 rounded-full bg-accent/10 blur-3xl" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8"
+      >
+        <motion.div variants={itemVariants} className="text-center max-w-5xl mx-auto">
+          {/* Badge */}
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
+          >
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-xs tracking-widest uppercase text-white/80">
+              Business Intelligence & Analytics · MBA 2026
+            </span>
+          </motion.div>
+          
+          {/* Main title with gradient */}
+          <motion.h1 
+            variants={itemVariants}
+            className="font-serif text-7xl sm:text-8xl md:text-9xl font-bold mb-6"
+          >
+            <span className="text-gradient">HappyPaws</span>
+          </motion.h1>
+          
+          {/* Decorative line */}
+          <motion.div 
+            variants={itemVariants}
+            className="flex items-center justify-center gap-4 mb-8"
+          >
+            <div className="w-16 h-px bg-gradient-to-r from-transparent to-primary" />
+            <Heart className="w-5 h-5 text-primary animate-pulse" />
+            <div className="w-16 h-px bg-gradient-to-l from-transparent to-primary" />
+          </motion.div>
+          
+          {/* Subtitle */}
+          <motion.p 
+            variants={itemVariants}
+            className="font-serif text-2xl sm:text-3xl md:text-4xl text-white/90 mb-4 italic"
+          >
+            Del producto a la comunidad
+          </motion.p>
+          
+          <motion.p 
+            variants={itemVariants}
+            className="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed"
+          >
+            El modelo de negocio y las métricas que sostienen una historia.
+          </motion.p>
+        </motion.div>
+
+        {/* Team card */}
         <motion.div 
           variants={itemVariants}
-          className="w-16 sm:w-24 h-0.5 bg-primary mx-auto mb-6 sm:mb-8"
-        />
-        
-        <motion.p 
-          variants={itemVariants}
-          className="font-serif text-xl sm:text-2xl md:text-3xl text-foreground/80 mb-4 sm:mb-6 italic"
+          className="mt-16 glass rounded-2xl px-8 py-6 max-w-3xl"
         >
-          Del producto a la comunidad
-        </motion.p>
-        
-        <motion.p 
-          variants={itemVariants}
-          className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed px-4"
-        >
-          El modelo de negocio y las métricas que sostienen una historia.
-        </motion.p>
-      </motion.div>
-
-      <motion.div 
-        variants={itemVariants}
-        className="mt-12 sm:mt-16 md:mt-20 text-center"
-      >
-        <div className="border border-border rounded-xl sm:rounded-2xl px-4 sm:px-8 py-4 sm:py-6 bg-card/50 backdrop-blur-sm">
-          <p className="text-xs sm:text-sm text-muted-foreground mb-2 sm:mb-3">Equipo</p>
-          <p className="text-xs sm:text-sm md:text-base text-foreground leading-relaxed">
+          <p className="text-xs tracking-widest uppercase text-primary mb-3 text-center">Equipo</p>
+          <p className="text-white/90 text-center mb-4">
             Gisela Poliak · Víctor Camacho · Marianela Aparicio · Jhon Villarreal · Cristian Díaz
           </p>
-          <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-border">
-            <p className="text-[10px] sm:text-xs text-muted-foreground">
+          <div className="pt-4 border-t border-white/10">
+            <p className="text-xs text-white/50 text-center">
               Docente: Lic. Verónica Lourdes Tomich · Universidad de Palermo · Junio 2026
             </p>
           </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-24 sm:bottom-32 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-1.5 sm:pt-2"
-        >
-          <motion.div className="w-1 h-1.5 sm:w-1.5 sm:h-2 bg-muted-foreground/50 rounded-full" />
         </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
+// Slide 2: Why
 export function SlideWhy() {
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-4xl mx-auto text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-4 sm:mb-6">
-          El Porqué de la Marca
-        </p>
-        
-        <motion.blockquote 
-          variants={itemVariants}
-          className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-foreground mb-8 sm:mb-12 leading-tight px-2"
-        >
-          {'"'}La mascota es parte de la familia.{'"'}
-        </motion.blockquote>
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary via-warm-dark to-primary" />
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8"
+      >
+        <motion.div variants={itemVariants} className="max-w-4xl mx-auto text-center">
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur mb-8"
+          >
+            <Heart className="w-4 h-4 text-white" />
+            <span className="text-xs tracking-widest uppercase text-white">El Porqué de la Marca</span>
+          </motion.div>
+          
+          <motion.blockquote 
+            variants={itemVariants}
+            className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-12 leading-tight"
+          >
+            {'"'}La mascota es parte de la familia.{'"'}
+          </motion.blockquote>
 
-        <motion.p 
-          variants={itemVariants}
-          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 sm:mb-16 leading-relaxed px-4"
-        >
-          Toda buena historia empieza con un porqué: no vendemos productos sueltos, 
-          ofrecemos cuidado integral en un entorno amigable.
-        </motion.p>
+          <motion.p 
+            variants={itemVariants}
+            className="text-xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed"
+          >
+            Toda buena historia empieza con un porqué: no vendemos productos sueltos, 
+            ofrecemos cuidado integral en un entorno amigable.
+          </motion.p>
 
-        <motion.div 
-          variants={itemVariants}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6"
-        >
-          {["Cuidado integral", "Entorno amigable", "Profesional"].map((item, idx) => (
-            <motion.div
-              key={item}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5 + idx * 0.15, duration: 0.5 }}
-              className="px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 bg-primary/10 rounded-full border border-primary/20"
-            >
-              <span className="text-sm sm:text-base md:text-lg font-medium text-primary">{item}</span>
-            </motion.div>
-          ))}
+          <motion.div 
+            variants={itemVariants}
+            className="flex flex-wrap justify-center gap-4"
+          >
+            {[
+              { icon: Shield, label: "Cuidado integral" },
+              { icon: Heart, label: "Entorno amigable" },
+              { icon: Star, label: "Profesional" }
+            ].map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5 + idx * 0.15 }}
+                className="flex items-center gap-3 px-6 py-3 bg-white/20 backdrop-blur rounded-full"
+              >
+                <item.icon className="w-5 h-5 text-white" />
+                <span className="text-lg font-medium text-white">{item.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
+// Slide 3: Conflict
 export function SlideConflict() {
   const tensions = [
-    { title: "Información dispersa", subtitle: "y calidad dispar" },
-    { title: "Servicios separados", subtitle: "estética, salud, juego" },
-    { title: "Poca confianza", subtitle: "sin un referente" },
-    { title: "Muchas decisiones", subtitle: "en lugares distintos" },
+    { icon: "?", title: "Información dispersa", subtitle: "y calidad dispar" },
+    { icon: "÷", title: "Servicios separados", subtitle: "estética, salud, juego" },
+    { icon: "!", title: "Poca confianza", subtitle: "sin un referente" },
+    { icon: "×", title: "Muchas decisiones", subtitle: "en lugares distintos" },
   ]
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4 text-center">
-          Acto I · El Conflicto
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-8 sm:mb-12 text-center">
-          El protagonista y su necesidad
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-navy via-secondary to-navy" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/20 to-transparent" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full">
           <motion.div 
             variants={itemVariants}
-            className="bg-card rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6"
           >
-            <h3 className="font-serif text-xl sm:text-2xl text-foreground mb-3 sm:mb-4">Nuestro protagonista</h3>
-            <p className="text-muted-foreground mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
-              El dueño de una mascota que quiere darle lo mejor... 
-              y la considera un miembro más de la familia.
-            </p>
-            <div className="inline-block bg-primary/10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg">
-              <span className="text-primary text-sm sm:text-base font-medium">
-                Lo que busca: un único lugar confiable
-              </span>
-            </div>
+            <Target className="w-4 h-4 text-primary" />
+            <span className="text-xs tracking-widest uppercase text-white/80">Acto I · El Conflicto</span>
           </motion.div>
+          
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white mb-12">
+            El protagonista y su necesidad
+          </h2>
 
-          <motion.div variants={itemVariants}>
-            <h3 className="font-serif text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">Su tensión hoy: un mundo fragmentado</h3>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {tensions.map((tension, idx) => (
-                <motion.div
-                  key={tension.title}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 + idx * 0.1, duration: 0.5 }}
-                  className="bg-muted rounded-lg sm:rounded-xl p-3 sm:p-4 border border-border"
-                >
-                  <p className="font-medium text-foreground text-sm sm:text-base">{tension.title}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground">{tension.subtitle}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Protagonist card */}
+            <motion.div 
+              variants={itemVariants}
+              className="glass rounded-3xl p-8 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-2xl" />
+              <div className="relative">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-serif text-2xl text-white">Nuestro protagonista</h3>
+                </div>
+                <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                  El dueño de una mascota que quiere darle lo mejor... 
+                  y la considera un miembro más de la familia.
+                </p>
+                <div className="flex items-center gap-3 bg-primary/20 px-5 py-3 rounded-xl">
+                  <ArrowRight className="w-5 h-5 text-primary" />
+                  <span className="text-primary font-medium">Lo que busca: un único lugar confiable</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tensions */}
+            <motion.div variants={itemVariants}>
+              <h3 className="font-serif text-2xl text-white mb-6">
+                Su tensión hoy: <span className="text-primary">un mundo fragmentado</span>
+              </h3>
+              <div className="grid grid-cols-2 gap-4">
+                {tensions.map((tension, idx) => (
+                  <motion.div
+                    key={tension.title}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 + idx * 0.1 }}
+                    className="glass rounded-2xl p-5 hover:bg-white/15 transition-colors"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-primary/30 flex items-center justify-center mb-3">
+                      <span className="text-xl font-bold text-primary">{tension.icon}</span>
+                    </div>
+                    <p className="font-semibold text-white">{tension.title}</p>
+                    <p className="text-sm text-white/60">{tension.subtitle}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
+// Slide 4: Value Proposition
 export function SlideValueProp() {
   const values = [
     {
+      icon: CheckCircle2,
       title: "Productos de calidad",
       description: "Alimentos saludables y accesorios seleccionados.",
+      gradient: "from-primary to-warm-dark"
     },
     {
+      icon: Zap,
       title: "Servicios completos",
       description: "Estética, salud y entretenimiento bajo un mismo techo.",
+      gradient: "from-accent to-sage"
     },
     {
+      icon: Heart,
       title: "Entorno amigable",
       description: "Atención profesional y cercana que genera confianza.",
+      gradient: "from-secondary to-navy"
     },
   ]
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4">
-          Acto II · La Propuesta de Valor
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-3 sm:mb-4">
-          La respuesta de HappyPaws
-        </h2>
-
-        <motion.p 
-          variants={itemVariants}
-          className="font-serif text-lg sm:text-xl md:text-2xl text-muted-foreground mb-10 sm:mb-16 italic px-4"
-        >
-          {'"'}Un único lugar para el cuidado integral de la mascota.{'"'}
-        </motion.p>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          {values.map((value, idx) => (
-            <motion.div
-              key={value.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + idx * 0.15, duration: 0.5 }}
-              className="bg-card rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border text-left hover:border-primary/30 transition-colors"
-            >
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 sm:mb-6">
-                <span className="text-lg sm:text-xl font-serif font-bold text-primary">{idx + 1}</span>
-              </div>
-              <h3 className="font-serif text-lg sm:text-xl text-foreground mb-2 sm:mb-3">{value.title}</h3>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{value.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideCanvas() {
-  const canvasItems = [
-    { section: "Socios Clave", items: ["Veterinarias", "Influencers", "Proveedores", "Organizadores de eventos"], color: "bg-chart-1/10 border-chart-1/20" },
-    { section: "Actividades Clave", items: ["Venta y asesoría", "Fidelización", "Marketing y eventos"], color: "bg-chart-2/10 border-chart-2/20" },
-    { section: "Recursos Clave", items: ["Tienda y stock", "CRM/e-commerce", "Equipo", "Marca"], color: "bg-chart-3/10 border-chart-3/20" },
-    { section: "Propuesta de Valor", items: ["Cuidado integral en un solo lugar: productos + servicios, entorno amigable y profesional"], color: "bg-primary/10 border-primary/30" },
-    { section: "Relación con Clientes", items: ["Asesoría", "Comunidad", "Membresía", "Soporte continuo"], color: "bg-chart-4/10 border-chart-4/20" },
-    { section: "Canales", items: ["Tienda física", "E-commerce", "Redes", "Eventos"], color: "bg-chart-5/10 border-chart-5/20" },
-    { section: "Segmentos de Clientes", items: ["Dueños que ven a su mascota como familia y buscan calidad y cercanía"], color: "bg-accent/10 border-accent/20" },
-  ]
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-24"
-    >
-      <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4 text-center">
-          Acto II · El Modelo de Negocio
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-8 sm:mb-12 text-center">
-          Business Model Canvas
-        </h2>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {canvasItems.map((item, idx) => (
-            <motion.div
-              key={item.section}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 + idx * 0.08, duration: 0.4 }}
-              className={`rounded-lg sm:rounded-xl p-3 sm:p-4 border ${item.color} ${
-                item.section === "Propuesta de Valor" ? "col-span-2 md:col-span-1" : ""
-              }`}
-            >
-              <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 uppercase tracking-wide">
-                {item.section}
-              </h4>
-              <ul className="space-y-1">
-                {item.items.map((text) => (
-                  <li key={text} className="text-[10px] sm:text-xs text-muted-foreground leading-relaxed">
-                    · {text}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div 
-          variants={itemVariants}
-          className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
-        >
-          <div className="bg-muted rounded-lg sm:rounded-xl p-3 sm:p-4 border border-border">
-            <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 uppercase tracking-wide">
-              Estructura de Costos
-            </h4>
-            <p className="text-[10px] sm:text-xs text-muted-foreground">
-              Inventario · Marketing · Personal · Logística de cajas · Tecnología
-            </p>
-          </div>
-          <div className="bg-primary/5 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-primary/20">
-            <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 uppercase tracking-wide">
-              Fuentes de Ingreso
-            </h4>
-            <p className="text-[10px] sm:text-xs text-muted-foreground">
-              Venta de productos y servicios + HappyPaws Plus + Suscripción de cajas (ingresos recurrentes)
-            </p>
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideCustomerArc() {
-  const steps = [
-    { num: 1, title: "Atracción", description: "Llega por marketing, eventos y redes sociales." },
-    { num: 2, title: "Experiencia", description: "Vive un asesoramiento cercano en tienda y online." },
-    { num: 3, title: "Fidelización", description: "Se queda por la membresía y las cajas sorpresa." },
-  ]
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4">
-          Acto II · El Arco del Cliente
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-10 sm:mb-16">
-          El recorrido del protagonista
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-16">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + idx * 0.2, duration: 0.5 }}
-              className="relative"
-            >
-              <div className="bg-card rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border h-full">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
-                  <span className="text-xl sm:text-2xl font-bold text-primary-foreground">{step.num}</span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl text-foreground mb-2 sm:mb-3">{step.title}</h3>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{step.description}</p>
-              </div>
-              {idx < 2 && (
-                <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 text-2xl text-primary">
-                  →
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div 
-          variants={itemVariants}
-          className="bg-muted rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-border inline-block"
-        >
-          <p className="text-sm sm:text-base text-foreground">
-            <span className="font-semibold text-primary">Atracción</span>
-            <span className="mx-2 sm:mx-3 text-muted-foreground">→</span>
-            <span className="font-semibold text-primary">Experiencia</span>
-            <span className="mx-2 sm:mx-3 text-muted-foreground">→</span>
-            <span className="font-semibold text-primary">Fidelización</span>
-            <span className="text-muted-foreground ml-2 sm:ml-3">: la columna vertebral del relato.</span>
-          </p>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideInflection() {
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4">
-          Acto II · El Punto de Inflexión
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-10 sm:mb-16">
-          El giro: de transacción a relación
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="bg-muted rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border text-left"
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/30 to-background" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full text-center">
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6"
           >
-            <h3 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 sm:mb-6">Compra puntual</h3>
-            <ul className="space-y-3 sm:space-y-4">
-              {["Una venta aislada", "El cliente puede no volver", "Ingreso impredecible"].map((item) => (
-                <li key={item} className="flex items-start gap-2 sm:gap-3 text-muted-foreground">
-                  <span className="text-muted-foreground/50 text-lg">•</span>
-                  <span className="text-sm sm:text-base">{item}</span>
-                </li>
-              ))}
-            </ul>
+            <Sparkles className="w-4 h-4 text-accent" />
+            <span className="text-xs tracking-widest uppercase text-white/80">Acto II · La Propuesta de Valor</span>
           </motion.div>
+          
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white mb-4">
+            La respuesta de <span className="text-gradient">HappyPaws</span>
+          </h2>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="bg-primary/10 rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-primary/30 text-left"
+          <motion.p 
+            variants={itemVariants}
+            className="font-serif text-xl sm:text-2xl text-white/60 mb-16 italic"
           >
-            <h3 className="font-serif text-2xl sm:text-3xl text-primary mb-4 sm:mb-6">Vínculo continuo</h3>
-            <ul className="space-y-3 sm:space-y-4">
-              {[
-                "HappyPaws Plus (membresía)",
-                "Suscripción de cajas sorpresa",
-                "Ingresos recurrentes y comunidad"
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2 sm:gap-3 text-foreground">
-                  <span className="text-primary text-lg">✓</span>
-                  <span className="text-sm sm:text-base">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
+            {'"'}Un único lugar para el cuidado integral de la mascota.{'"'}
+          </motion.p>
 
-export function SlideProof() {
-  const metrics = [
-    { name: "CAC", label: "Minimizar el costo de adquisición" },
-    { name: "CRR", label: "Maximizar la retención" },
-    { name: "MRR", label: "Aprovechar los ingresos recurrentes" },
-  ]
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-4xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4">
-          Acto III · La Prueba
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-4 sm:mb-6">
-          ¿Cómo sabemos si la historia funciona?
-        </h2>
-
-        <motion.p 
-          variants={itemVariants}
-          className="text-base sm:text-lg text-muted-foreground mb-10 sm:mb-16 max-w-2xl mx-auto leading-relaxed px-4"
-        >
-          Una buena historia se valida con datos. El caso marca dos prioridades, 
-          y sumamos una tercera por el peso del modelo recurrente.
-        </motion.p>
-
-        <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
-          {metrics.map((metric, idx) => (
-            <motion.div
-              key={metric.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 + idx * 0.15, duration: 0.5 }}
-              className="bg-card rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border hover:border-primary/30 transition-colors"
-            >
-              <p className="text-sm sm:text-base text-muted-foreground mb-3 sm:mb-4">{metric.label}</p>
-              <p className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-primary">→{metric.name}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideKPIs() {
-  const kpis = [
-    {
-      acronym: "CAC",
-      name: "Costo de Adquisición",
-      formula: "Inversión en marketing y ventas ÷ N.º de clientes nuevos",
-      measures: "Cuánto cuesta, en promedio, conseguir un cliente nuevo.",
-    },
-    {
-      acronym: "CRR",
-      name: "Tasa de Retención",
-      formula: "(Clientes al final − nuevos) ÷ clientes al inicio × 100",
-      measures: "Qué porcentaje de clientes sigue comprando o renovando.",
-    },
-    {
-      acronym: "MRR",
-      name: "Ingreso Recurrente Mensual",
-      formula: "Ingresos por HappyPaws Plus + suscripción de cajas",
-      measures: "La porción de ingreso predecible y recurrente del negocio.",
-    },
-  ]
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-24"
-    >
-      <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4 text-center">
-          Acto III · La Métrica
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-10 sm:mb-16 text-center">
-          Los 3 KPIs estratégicos
-        </h2>
-
-        <div className="grid lg:grid-cols-3 gap-4 sm:gap-6">
-          {kpis.map((kpi, idx) => (
-            <motion.div
-              key={kpi.acronym}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + idx * 0.15, duration: 0.5 }}
-              className="bg-card rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 border border-border"
-            >
-              <div className="text-center mb-4 sm:mb-6">
-                <span className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-primary">{kpi.acronym}</span>
-                <p className="text-sm sm:text-base text-foreground mt-1 sm:mt-2">{kpi.name}</p>
-              </div>
-              
-              <div className="space-y-3 sm:space-y-4">
-                <div className="bg-muted rounded-lg p-3 sm:p-4">
-                  <p className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground mb-1 sm:mb-2">Fórmula</p>
-                  <p className="text-xs sm:text-sm text-foreground font-mono leading-relaxed">{kpi.formula}</p>
-                </div>
-                
-                <div>
-                  <p className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground mb-1 sm:mb-2">Qué mide</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{kpi.measures}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideLifecycle() {
-  const stages = [
-    { num: 1, stage: "Atracción y captación", kpi: "CAC", responsible: "Marketing", frequency: "Mensual" },
-    { num: 2, stage: "Conversión y 1ª compra", kpi: "Tasa de conversión", responsible: "Ventas / e-commerce", frequency: "Semanal" },
-    { num: 3, stage: "Fidelización (Plus)", kpi: "MRR", responsible: "Marketing / CRM", frequency: "Mensual" },
-    { num: 4, stage: "Retención y comunidad", kpi: "Retención (CRR)", responsible: "Atención / CRM", frequency: "Mensual" },
-  ]
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-24"
-    >
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4 text-center">
-          Acto III · Proceso y Gobierno de Datos
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-10 sm:mb-16 text-center">
-          Los KPIs en el ciclo de vida del cliente
-        </h2>
-
-        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
-          {stages.map((stage, idx) => (
-            <motion.div
-              key={stage.stage}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 + idx * 0.1, duration: 0.5 }}
-              className="bg-card rounded-xl sm:rounded-2xl p-5 sm:p-6 border border-border flex gap-4 sm:gap-5"
-            >
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
-                <span className="text-lg sm:text-xl font-bold text-primary-foreground">{stage.num}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-serif text-base sm:text-lg text-foreground mb-2 sm:mb-3">{stage.stage}</h3>
-                <div className="space-y-1 sm:space-y-2">
-                  <p className="text-xs sm:text-sm">
-                    <span className="text-muted-foreground">KPI:</span>{" "}
-                    <span className="font-mono text-primary">{stage.kpi}</span>
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    <span className="text-muted-foreground/70">Responsable:</span> {stage.responsible}
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    <span className="text-muted-foreground/70">Frecuencia:</span> {stage.frequency}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideMeasurable() {
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-4xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-3 sm:mb-4">
-          Acto III · El Cierre Medible
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-8 sm:mb-12">
-          La historia tiene un final que se puede medir
-        </h2>
-
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
-          className="bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 border border-border mb-8 sm:mb-12"
-        >
-          <div className="font-mono text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-primary mb-4 sm:mb-6">
-            ≈51%
-          </div>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed px-2">
-            de las transacciones ya provienen del modelo recurrente 
-            (HappyPaws Plus + cajas).
-          </p>
-        </motion.div>
-
-        <motion.div 
-          variants={itemVariants}
-          className="flex justify-center gap-4 sm:gap-8 mb-6 sm:mb-8"
-        >
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-3 h-3 sm:w-4 sm:h-4 bg-primary rounded" />
-            <span className="text-xs sm:text-sm text-muted-foreground">Modelo recurrente (51%)</span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-3 h-3 sm:w-4 sm:h-4 bg-muted-foreground/30 rounded" />
-            <span className="text-xs sm:text-sm text-muted-foreground">Otras (49%)</span>
-          </div>
-        </motion.div>
-
-        <motion.p 
-          variants={itemVariants}
-          className="text-sm sm:text-base text-muted-foreground italic px-4"
-        >
-          Valida empíricamente el viraje: el foco en retención y suscripción no es intuición, 
-          es realidad en los números.
-        </motion.p>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function SlideConclusion() {
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16"
-    >
-      <motion.div variants={itemVariants} className="max-w-4xl mx-auto w-full text-center">
-        <p className="text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary mb-6 sm:mb-8">
-          Conclusión
-        </p>
-        
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground mb-8 sm:mb-12">
-          La historia, en una línea:
-        </h2>
-
-        <motion.div 
-          variants={itemVariants}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 mb-10 sm:mb-16"
-        >
-          {["Atraer", "Dar una gran experiencia", "Construir comunidad leal"].map((step, idx) => (
-            <div key={step} className="flex items-center gap-3 sm:gap-4 md:gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            {values.map((value, idx) => (
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 + idx * 0.2, duration: 0.5 }}
-                className="bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 rounded-full border border-primary/20"
-              >
-                <span className="text-sm sm:text-base md:text-lg font-medium text-primary whitespace-nowrap">{step}</span>
-              </motion.div>
-              {idx < 2 && <span className="hidden sm:inline text-xl sm:text-2xl text-primary">→</span>}
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div 
-          variants={itemVariants}
-          className="bg-card rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-border mb-10 sm:mb-16"
-        >
-          <p className="text-sm sm:text-base text-muted-foreground mb-3 sm:mb-4">Gestionable con 3 KPIs:</p>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
-            {["CAC", "CRR", "MRR"].map((kpi, idx) => (
-              <motion.span
-                key={kpi}
-                initial={{ opacity: 0, y: 20 }}
+                key={value.title}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 + idx * 0.1, duration: 0.4 }}
-                className="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-primary"
+                transition={{ delay: 0.3 + idx * 0.15 }}
+                className="group relative"
               >
-                {kpi}
-              </motion.span>
+                <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl blur-xl"
+                  style={{ background: `linear-gradient(135deg, var(--primary), var(--accent))` }} />
+                <div className="relative glass rounded-3xl p-8 text-left h-full hover:bg-white/15 transition-all">
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${value.gradient} flex items-center justify-center mb-6 shadow-lg`}>
+                    <value.icon className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="font-serif text-xl text-white mb-3">{value.title}</h3>
+                  <p className="text-white/60 leading-relaxed">{value.description}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
+      </motion.div>
+    </div>
+  )
+}
 
-        <motion.p 
-          variants={itemVariants}
-          className="text-sm sm:text-base md:text-lg text-muted-foreground mb-10 sm:mb-16 px-4"
-        >
-          Atraer · gran experiencia · ingresos recurrentes —y el 51% recurrente confirma que el camino es el correcto.
-        </motion.p>
+// Slide 5: Business Model Canvas
+export function SlideCanvas() {
+  const canvasItems = [
+    { section: "Socios Clave", items: ["Veterinarias", "Influencers", "Proveedores", "Organizadores eventos"], color: "bg-primary" },
+    { section: "Actividades Clave", items: ["Venta y asesoría", "Fidelización", "Marketing y eventos"], color: "bg-accent" },
+    { section: "Recursos Clave", items: ["Tienda y stock", "CRM/e-commerce", "Equipo", "Marca"], color: "bg-secondary" },
+    { section: "Propuesta de Valor", items: ["Cuidado integral en un solo lugar"], color: "bg-gradient-to-br from-primary to-accent", isCenter: true },
+    { section: "Relación Clientes", items: ["Asesoría", "Comunidad", "Membresía", "Soporte"], color: "bg-chart-3" },
+    { section: "Canales", items: ["Tienda física", "E-commerce", "Redes", "Eventos"], color: "bg-navy" },
+    { section: "Segmentos", items: ["Dueños que ven a su mascota como familia"], color: "bg-chart-2" },
+  ]
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-          className="text-center"
-        >
-          <h3 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground mb-4 sm:mb-6">
-            ¡Gracias!
-          </h3>
-          <div className="w-16 sm:w-24 h-0.5 bg-primary mx-auto" />
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-background to-secondary/20" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-10">
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4"
+            >
+              <Target className="w-4 h-4 text-primary" />
+              <span className="text-xs tracking-widest uppercase text-white/80">El Modelo de Negocio</span>
+            </motion.div>
+            <h2 className="font-serif text-4xl sm:text-5xl text-white">Business Model Canvas</h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {canvasItems.map((item, idx) => (
+              <motion.div
+                key={item.section}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1 + idx * 0.08 }}
+                className={`rounded-2xl p-4 ${item.isCenter ? 'md:col-span-2 md:row-span-2' : ''}`}
+                style={{ 
+                  background: item.isCenter 
+                    ? 'linear-gradient(135deg, var(--primary), var(--accent))' 
+                    : 'rgba(255,255,255,0.08)',
+                  backdropFilter: 'blur(12px)',
+                  border: '1px solid rgba(255,255,255,0.1)'
+                }}
+              >
+                <div className={`w-8 h-1 rounded-full mb-3 ${item.color}`} />
+                <h4 className="font-semibold text-white text-sm mb-2">{item.section}</h4>
+                <ul className="space-y-1">
+                  {item.items.map((text) => (
+                    <li key={text} className="text-xs text-white/70 flex items-start gap-2">
+                      <span className="text-primary mt-0.5">•</span>
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Footer metrics */}
+          <motion.div 
+            variants={itemVariants}
+            className="mt-6 grid grid-cols-2 gap-3"
+          >
+            <div className="glass rounded-2xl p-4">
+              <h4 className="font-semibold text-white text-sm mb-2">Estructura de Costos</h4>
+              <p className="text-xs text-white/60">Inventario · Personal · Alquiler · Marketing · Tecnología</p>
+            </div>
+            <div className="glass rounded-2xl p-4">
+              <h4 className="font-semibold text-white text-sm mb-2">Fuentes de Ingresos</h4>
+              <p className="text-xs text-white/60">Venta productos · Servicios · Membresías · Eventos</p>
+            </div>
+          </motion.div>
         </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
+  )
+}
+
+// Slide 6: Customer Journey
+export function SlideJourney() {
+  const stages = [
+    { stage: "Descubrimiento", desc: "Redes, boca a boca, eventos" },
+    { stage: "Consideración", desc: "Visita tienda, web, reseñas" },
+    { stage: "Primera compra", desc: "Asesoría, experiencia wow" },
+    { stage: "Recompra", desc: "Calidad, membresía, puntos" },
+    { stage: "Promotor", desc: "Comunidad, referidos" },
+  ]
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/90 via-sage to-accent/90" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full">
+          <div className="text-center mb-12">
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur mb-4"
+            >
+              <Users className="w-4 h-4 text-white" />
+              <span className="text-xs tracking-widest uppercase text-white">El Arco del Cliente</span>
+            </motion.div>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white">Customer Journey</h2>
+          </div>
+
+          <div className="relative">
+            {/* Connection line */}
+            <div className="absolute top-1/2 left-0 right-0 h-1 bg-white/20 -translate-y-1/2 hidden md:block" />
+            
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {stages.map((item, idx) => (
+                <motion.div
+                  key={item.stage}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + idx * 0.12 }}
+                  className="relative"
+                >
+                  <div className="bg-white/20 backdrop-blur rounded-2xl p-6 text-center hover:bg-white/30 transition-colors h-full">
+                    <div className="w-12 h-12 rounded-full bg-white text-accent font-bold text-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                      {idx + 1}
+                    </div>
+                    <h4 className="font-semibold text-white mb-2">{item.stage}</h4>
+                    <p className="text-sm text-white/70">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <motion.div 
+            variants={itemVariants}
+            className="mt-12 text-center"
+          >
+            <p className="text-xl text-white/80 max-w-2xl mx-auto">
+              De desconocido a promotor: cada etapa refuerza la relación y el vínculo emocional.
+            </p>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 7: Turning Point
+export function SlideTurningPoint() {
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/20 to-background" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8"
+      >
+        <motion.div variants={itemVariants} className="max-w-5xl mx-auto text-center">
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
+          >
+            <Zap className="w-4 h-4 text-primary" />
+            <span className="text-xs tracking-widest uppercase text-white/80">Punto de Inflexión</span>
+          </motion.div>
+          
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white mb-12">
+            De la transacción a la <span className="text-gradient">relación</span>
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <motion.div 
+              variants={itemVariants}
+              className="glass rounded-3xl p-8 text-left"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
+                <span className="text-2xl">🛒</span>
+              </div>
+              <h3 className="font-serif text-2xl text-white/50 mb-3 line-through">Antes</h3>
+              <p className="text-white/40 text-lg">
+                Vender un producto y esperar que el cliente vuelva.
+              </p>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              className="relative overflow-hidden rounded-3xl p-8 text-left"
+              style={{ background: 'linear-gradient(135deg, var(--primary), var(--accent))' }}
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
+              <div className="relative">
+                <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
+                  <Heart className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="font-serif text-2xl text-white mb-3">Ahora</h3>
+                <p className="text-white/90 text-lg">
+                  Crear un vínculo continuo basado en confianza, comunidad y valor compartido.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.p 
+            variants={itemVariants}
+            className="text-xl text-white/60 max-w-2xl mx-auto"
+          >
+            HappyPaws no vende productos: construye relaciones duraderas.
+          </motion.p>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 8: Metrics
+export function SlideMetrics() {
+  const metrics = [
+    { value: "51%", label: "Tasa de recompra", sublabel: "clientes que vuelven" },
+    { value: "$45", label: "Ticket promedio", sublabel: "USD por visita" },
+    { value: "4.8", label: "Satisfacción", sublabel: "de 5 estrellas" },
+    { value: "28%", label: "Referidos", sublabel: "nuevos clientes" },
+  ]
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-navy via-secondary to-navy" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-6xl mx-auto w-full">
+          <div className="text-center mb-12">
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4"
+            >
+              <TrendingUp className="w-4 h-4 text-accent" />
+              <span className="text-xs tracking-widest uppercase text-white/80">Acto III · La Prueba</span>
+            </motion.div>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white">
+              Los números que <span className="text-gradient">respaldan</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {metrics.map((metric, idx) => (
+              <motion.div
+                key={metric.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 + idx * 0.1 }}
+                className="glass rounded-3xl p-6 text-center hover:bg-white/15 transition-colors"
+              >
+                <div className="text-5xl md:text-6xl font-bold text-gradient mb-2">
+                  {metric.value}
+                </div>
+                <p className="text-white font-medium mb-1">{metric.label}</p>
+                <p className="text-sm text-white/50">{metric.sublabel}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div 
+            variants={itemVariants}
+            className="mt-12 text-center"
+          >
+            <p className="text-xl text-white/60 max-w-2xl mx-auto">
+              Métricas reales que demuestran la fuerza del modelo de negocio.
+            </p>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 9: KPIs
+export function SlideKPIs() {
+  const kpis = [
+    { 
+      name: "CAC", 
+      fullName: "Costo de Adquisición", 
+      value: "$12", 
+      description: "Por cada nuevo cliente",
+      icon: Target,
+      color: "from-primary to-warm-dark"
+    },
+    { 
+      name: "CRR", 
+      fullName: "Customer Retention Rate", 
+      value: "78%", 
+      description: "Clientes que permanecen",
+      icon: Users,
+      color: "from-accent to-sage"
+    },
+    { 
+      name: "MRR", 
+      fullName: "Monthly Recurring Revenue", 
+      value: "$8.5K", 
+      description: "Ingresos mensuales recurrentes",
+      icon: TrendingUp,
+      color: "from-secondary to-navy"
+    },
+  ]
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-background to-secondary/20" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full">
+          <div className="text-center mb-12">
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4"
+            >
+              <Target className="w-4 h-4 text-primary" />
+              <span className="text-xs tracking-widest uppercase text-white/80">Los 3 KPIs Estratégicos</span>
+            </motion.div>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white">
+              Métricas que <span className="text-gradient">importan</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {kpis.map((kpi, idx) => (
+              <motion.div
+                key={kpi.name}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + idx * 0.15 }}
+                className="glass rounded-3xl p-8 text-center hover:bg-white/15 transition-all group"
+              >
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${kpi.color} flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
+                  <kpi.icon className="w-8 h-8 text-white" />
+                </div>
+                <div className="text-5xl font-bold text-white mb-2">{kpi.value}</div>
+                <div className="text-2xl font-serif text-primary mb-1">{kpi.name}</div>
+                <p className="text-sm text-white/70 mb-2">{kpi.fullName}</p>
+                <p className="text-xs text-white/50">{kpi.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 10: Customer Lifecycle
+export function SlideLifecycle() {
+  const phases = [
+    { phase: "Adquisición", value: "30%", desc: "del esfuerzo inicial" },
+    { phase: "Activación", value: "20%", desc: "primera experiencia wow" },
+    { phase: "Retención", value: "35%", desc: "el corazón del modelo" },
+    { phase: "Referencia", value: "15%", desc: "crecimiento orgánico" },
+  ]
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-warm-dark to-primary/90" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+      >
+        <motion.div variants={itemVariants} className="max-w-5xl mx-auto w-full">
+          <div className="text-center mb-12">
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur mb-4"
+            >
+              <Users className="w-4 h-4 text-white" />
+              <span className="text-xs tracking-widest uppercase text-white">Ciclo de Vida del Cliente</span>
+            </motion.div>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white">
+              Dónde invertimos energía
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {phases.map((item, idx) => (
+              <motion.div
+                key={item.phase}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 + idx * 0.1 }}
+                className="bg-white/20 backdrop-blur rounded-3xl p-6 text-center hover:bg-white/30 transition-colors"
+              >
+                <div className="text-4xl md:text-5xl font-bold text-white mb-2">
+                  {item.value}
+                </div>
+                <p className="text-lg font-semibold text-white mb-1">{item.phase}</p>
+                <p className="text-sm text-white/70">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div 
+            variants={itemVariants}
+            className="mt-12 bg-white/10 backdrop-blur rounded-2xl p-6 text-center"
+          >
+            <p className="text-xl text-white">
+              <span className="font-bold">Retención = 35%</span> del foco porque un cliente fiel vale 5x más que uno nuevo.
+            </p>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 11: 51% Close
+export function SlideClose() {
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/10 to-background" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8"
+      >
+        <motion.div variants={itemVariants} className="max-w-4xl mx-auto text-center">
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
+          >
+            <TrendingUp className="w-4 h-4 text-accent" />
+            <span className="text-xs tracking-widest uppercase text-white/80">El Cierre Medible</span>
+          </motion.div>
+          
+          <motion.div 
+            variants={itemVariants}
+            className="mb-8"
+          >
+            <span className="text-9xl md:text-[12rem] font-bold text-gradient">51%</span>
+          </motion.div>
+
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mb-6">
+            de nuestros clientes vuelven
+          </h2>
+
+          <motion.p 
+            variants={itemVariants}
+            className="text-xl text-white/60 max-w-2xl mx-auto mb-12"
+          >
+            Más de la mitad eligen regresar. No es casualidad: 
+            es el resultado de un modelo centrado en la relación.
+          </motion.p>
+
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full"
+            style={{ background: 'linear-gradient(135deg, var(--primary), var(--accent))' }}
+          >
+            <CheckCircle2 className="w-6 h-6 text-white" />
+            <span className="text-lg font-medium text-white">La prueba de que el modelo funciona</span>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+// Slide 12: Conclusion
+export function SlideConclusion() {
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-hero" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+      <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
+      <div className="absolute bottom-20 left-20 w-96 h-96 rounded-full bg-accent/10 blur-3xl" />
+      
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8"
+      >
+        <motion.div variants={itemVariants} className="text-center max-w-4xl mx-auto">
+          <motion.div 
+            variants={itemVariants}
+            className="flex items-center justify-center gap-4 mb-8"
+          >
+            <div className="w-16 h-px bg-gradient-to-r from-transparent to-primary" />
+            <Heart className="w-6 h-6 text-primary" />
+            <div className="w-16 h-px bg-gradient-to-l from-transparent to-primary" />
+          </motion.div>
+          
+          <motion.h1 
+            variants={itemVariants}
+            className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold mb-6"
+          >
+            <span className="text-gradient">Gracias</span>
+          </motion.h1>
+          
+          <motion.p 
+            variants={itemVariants}
+            className="font-serif text-2xl sm:text-3xl text-white/80 mb-4 italic"
+          >
+            HappyPaws: del producto a la comunidad
+          </motion.p>
+
+          <motion.p 
+            variants={itemVariants}
+            className="text-lg text-white/50 max-w-xl mx-auto mb-12"
+          >
+            Un modelo de negocio que transforma transacciones en relaciones duraderas.
+          </motion.p>
+
+          <motion.div 
+            variants={itemVariants}
+            className="glass rounded-2xl px-8 py-6 inline-block"
+          >
+            <p className="text-sm text-white/70 mb-2">Equipo</p>
+            <p className="text-white mb-4">
+              Gisela · Víctor · Marianela · Jhon · Cristian
+            </p>
+            <p className="text-xs text-white/50">
+              Universidad de Palermo · MBA 2026
+            </p>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </div>
   )
 }
