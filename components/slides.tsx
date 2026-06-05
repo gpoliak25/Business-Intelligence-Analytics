@@ -347,7 +347,7 @@ function BMCCell({ title, items, accentColor, delay }: { title: string; items: s
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-xl p-3 flex flex-col h-full"
+      className="rounded-xl p-3 flex flex-col"
       style={{ background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.12)' }}
     >
       <div className="w-5 h-0.5 rounded-full mb-2" style={{ background: accentColor }} />
@@ -385,7 +385,7 @@ export function SlideCanvas() {
         <motion.div variants={itemVariants} className="flex flex-col gap-2 flex-1 max-w-7xl mx-auto w-full">
 
           {/* Top 5 columns */}
-          <div className="flex gap-2 flex-1">
+          <div className="flex gap-2 flex-1 items-start">
 
             {/* Col 1: Socios Clave — full height */}
             <div className="flex-1">
