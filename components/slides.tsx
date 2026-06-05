@@ -385,7 +385,7 @@ export function SlideCanvas() {
         <motion.div variants={itemVariants} className="flex flex-col gap-2 flex-1 max-w-7xl mx-auto w-full">
 
           {/* Top 5 columns */}
-          <div className="flex gap-2 flex-1">
+          <div className="flex gap-2" style={{ height: '400px' }}>
 
             {/* Col 1: Socios Clave — full height */}
             <div className="flex-1">
@@ -419,7 +419,7 @@ export function SlideCanvas() {
 
             {/* Col 3: Propuesta de Valor — centro destacado */}
             <motion.div
-              className="flex-[1.15] rounded-xl p-4 flex flex-col h-full self-stretch"
+              className="flex-[1.15] rounded-xl p-4 flex flex-col h-full"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 }}
