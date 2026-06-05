@@ -341,145 +341,194 @@ export function SlideValueProp() {
 }
 
 // Slide 5: Business Model Canvas
-export function SlideCanvas() {
-  const canvasItems = [
-    { section: "Socios Clave", items: [
-      "Veterinarias y proveedores de servicios de salud (seguimiento de mascotas)",
-      "Tiendas de productos naturales (promociones cruzadas y eventos)",
-      "Influencers y expertos en mascotas (visibilidad de marca)",
-      "Proveedores de productos para mascotas (alimentos, juguetes, accesorios y productos de calidad)",
-    ], color: "bg-primary" },
-    { section: "Actividades Clave", items: [
-      "Marketing y promoción (redes sociales, influencers y eventos)",
-      "Gestión de la experiencia del cliente",
-      "Desarrollo y mejora de los programas de fidelización",
-      "Gestión del inventario y entrega puntual de las suscripciones",
-    ], color: "bg-accent" },
-    { section: "Recursos Clave", items: [
-      "Personal especializado",
-      "Infraestructura física y digital (tiendas, plataforma online y CRM con datos del cliente)",
-      "Red de proveedores de productos de alta calidad",
-      "Alianzas estratégicas (veterinarias y tiendas naturales)",
-      "Marca \"HappyPaws\"",
-    ], color: "bg-secondary" },
-    { section: "Propuesta de Valor", items: [
-      "Cuidado integral de las mascotas en un solo lugar, entorno amigable y profesional",
-      "Amplia variedad de productos de calidad: alimentos saludables y accesorios personalizados",
-      "Servicios de estética y cuidado de la salud para mascotas",
-      "Asesoramiento especializado del personal capacitado",
-      "Membresía \"HappyPaws Plus\": descuentos exclusivos, servicios personalizados y recompensas",
-      "Suscripción mensual de cajas sorpresa personalizadas",
-    ], color: "bg-gradient-to-br from-primary to-accent", isCenter: true },
-    { section: "Relación con Clientes", items: [
-      "Atención personalizada y soporte continuo",
-      "Fidelización con \"HappyPaws Plus\" y beneficios exclusivos",
-      "Eventos exclusivos para miembros y boletines informativos",
-      "Cajas sorpresa que mejoran la experiencia y la retención",
-      "Sentido de comunidad y pertenencia",
-    ], color: "bg-chart-3" },
-    { section: "Canales", items: [
-      "Tiendas físicas (San Telmo y Recoleta): exploración y asesoramiento",
-      "Sucursal Online (e-commerce): compra y suscripción desde cualquier lugar",
-      "Redes sociales y marketing digital",
-      "Eventos locales: \"Días de Adopción\" y talleres de cuidado",
-    ], color: "bg-navy" },
-    { section: "Segmento de Clientes", items: [
-      "Dueños de mascotas que buscan productos de calidad y servicios personalizados",
-      "Personas interesadas en el bienestar animal",
-      "Nuevos dueños que necesitan orientación sobre el cuidado adecuado",
-      "Clientes urbanos de CABA (Palermo y Recoleta) que valoran la conveniencia",
-    ], color: "bg-chart-2" },
-  ]
+function CanvasCell({ title, items, accent, delay }: { title: string; items: string[]; accent: string; delay: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay }}
+      className="rounded-xl p-3 h-full flex flex-col"
+      style={{ background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}
+    >
+      <div className={`w-6 h-0.5 rounded-full mb-2 ${accent}`} />
+      <h4 className="font-semibold text-white text-[11px] mb-2 leading-tight">{title}</h4>
+      <ul className="space-y-1 flex-1">
+        {items.map((t) => (
+          <li key={t} className="text-[10px] text-white/65 flex items-start gap-1 leading-snug">
+            <span className="text-primary shrink-0 mt-0.5">·</span>{t}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  )
+}
 
+export function SlideCanvas() {
   return (
     <div className="min-h-screen relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-background to-secondary/20" />
-      
+      <div className="absolute inset-0 bg-gradient-hero" />
+      <div className="absolute inset-0 bg-gradient-radial" />
+
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 py-20"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 lg:px-6 py-12"
       >
         <motion.div variants={itemVariants} className="max-w-7xl mx-auto w-full">
-          <div className="text-center mb-10">
-            <motion.div 
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4"
-            >
+
+          {/* Header */}
+          <div className="text-center mb-5">
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-3">
               <Target className="w-4 h-4 text-primary" />
               <span className="text-xs tracking-widest uppercase text-white/80">El Modelo de Negocio</span>
             </motion.div>
-            <h2 className="font-serif text-4xl sm:text-5xl text-white">Business Model Canvas</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-white">Business Model Canvas</h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {canvasItems.map((item, idx) => (
-              <motion.div
-                key={item.section}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1 + idx * 0.08 }}
-                className={`rounded-2xl p-4 ${item.isCenter ? 'md:col-span-2 md:row-span-2' : ''}`}
-                style={{ 
-                  background: item.isCenter 
-                    ? 'linear-gradient(135deg, var(--primary), var(--accent))' 
-                    : 'rgba(255,255,255,0.08)',
-                  backdropFilter: 'blur(12px)',
-                  border: '1px solid rgba(255,255,255,0.1)'
-                }}
-              >
-                <div className={`w-8 h-1 rounded-full mb-3 ${item.color}`} />
-                <h4 className="font-semibold text-white text-sm mb-2">{item.section}</h4>
-                <ul className="space-y-1">
-                  {item.items.map((text) => (
-                    <li key={text} className="text-xs text-white/70 flex items-start gap-2">
-                      <span className="text-primary mt-0.5">•</span>
-                      {text}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Footer metrics */}
-          <motion.div 
-            variants={itemVariants}
-            className="mt-6 grid grid-cols-2 gap-3"
+          {/* Main 5-column canvas grid */}
+          <div
+            className="gap-2"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr 1.1fr 1fr 1fr',
+              gridTemplateRows: '1fr 1fr',
+            }}
           >
-            <div className="glass rounded-2xl p-4">
-              <h4 className="font-semibold text-white text-sm mb-2">Estructura de Costos</h4>
-              <ul className="space-y-1">
+            {/* Col 1 — Socios Clave (2 rows) */}
+            <div style={{ gridColumn: '1', gridRow: '1 / 3' }}>
+              <CanvasCell delay={0.05} accent="bg-primary" title="Socios Clave" items={[
+                "Veterinarias y proveedores de salud (seguimiento de mascotas)",
+                "Tiendas de productos naturales (promociones cruzadas)",
+                "Influencers y expertos en mascotas",
+                "Proveedores de alimentos, juguetes y accesorios",
+              ]} />
+            </div>
+
+            {/* Col 2 row 1 — Actividades Clave */}
+            <div style={{ gridColumn: '2', gridRow: '1' }}>
+              <CanvasCell delay={0.1} accent="bg-accent" title="Actividades Clave" items={[
+                "Marketing y promoción (redes, influencers, eventos)",
+                "Gestión de la experiencia del cliente",
+                "Programas de fidelización",
+                "Inventario y entrega de suscripciones",
+              ]} />
+            </div>
+
+            {/* Col 2 row 2 — Recursos Clave */}
+            <div style={{ gridColumn: '2', gridRow: '2' }}>
+              <CanvasCell delay={0.15} accent="bg-secondary" title="Recursos Clave" items={[
+                "Personal especializado",
+                "Infraestructura física y digital (CRM, e-commerce)",
+                "Red de proveedores de calidad",
+                "Alianzas estratégicas",
+                "Marca HappyPaws",
+              ]} />
+            </div>
+
+            {/* Col 3 — Propuesta de Valor (2 rows, centro) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              style={{
+                gridColumn: '3',
+                gridRow: '1 / 3',
+                background: 'linear-gradient(145deg, var(--primary), #c97a4a, var(--accent))',
+                backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '12px',
+                padding: '14px',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <div className="w-6 h-0.5 rounded-full bg-white/60 mb-2" />
+              <h4 className="font-semibold text-white text-[11px] mb-3 leading-tight">Propuesta de Valor</h4>
+              <ul className="space-y-1.5 flex-1">
                 {[
-                  "Marketing: orgánico (eventos, comunidad, referidos) y pagado (campañas en redes, influencers)",
-                  "Sueldos y capacitación del personal",
-                  "Logística e inventario",
-                  "Alquiler y mantenimiento de la tienda física",
-                  "Desarrollo y mantenimiento de la plataforma digital",
+                  "Cuidado integral en un solo lugar, entorno amigable y profesional",
+                  "Amplia variedad de productos saludables y accesorios personalizados",
+                  "Servicios de estética y salud para mascotas",
+                  "Asesoramiento especializado del personal",
+                  "Membresía HappyPaws Plus: descuentos, servicios y recompensas",
+                  "Suscripción mensual de cajas sorpresa personalizadas",
                 ].map(t => (
-                  <li key={t} className="text-xs text-white/70 flex items-start gap-2">
-                    <span className="text-primary mt-0.5">•</span>{t}
+                  <li key={t} className="text-[10px] text-white/85 flex items-start gap-1 leading-snug">
+                    <span className="text-white/60 shrink-0 mt-0.5">·</span>{t}
                   </li>
                 ))}
               </ul>
+            </motion.div>
+
+            {/* Col 4 row 1 — Relación con Clientes */}
+            <div style={{ gridColumn: '4', gridRow: '1' }}>
+              <CanvasCell delay={0.25} accent="bg-chart-3" title="Relación con Clientes" items={[
+                "Atención personalizada y soporte continuo",
+                "Fidelización con HappyPaws Plus",
+                "Eventos exclusivos y boletines",
+                "Cajas sorpresa para retención",
+                "Comunidad y pertenencia",
+              ]} />
             </div>
-            <div className="glass rounded-2xl p-4">
-              <h4 className="font-semibold text-white text-sm mb-2">Fuente de Ingresos</h4>
-              <ul className="space-y-1">
-                {[
-                  "Venta de productos (alimentos y accesorios): fuente principal",
-                  "Servicios de estética y cuidado de la salud",
-                  "Ingresos recurrentes: membresía \"HappyPaws Plus\" y suscripción de cajas sorpresa",
-                  "Eventos promocionales y colaboraciones con empresas del sector",
-                ].map(t => (
-                  <li key={t} className="text-xs text-white/70 flex items-start gap-2">
-                    <span className="text-primary mt-0.5">•</span>{t}
+
+            {/* Col 4 row 2 — Canales */}
+            <div style={{ gridColumn: '4', gridRow: '2' }}>
+              <CanvasCell delay={0.3} accent="bg-navy" title="Canales" items={[
+                "Tiendas físicas (San Telmo y Recoleta)",
+                "E-commerce: compra y suscripción online",
+                "Redes sociales y marketing digital",
+                "Eventos: Días de Adopción y talleres",
+              ]} />
+            </div>
+
+            {/* Col 5 — Segmento de Clientes (2 rows) */}
+            <div style={{ gridColumn: '5', gridRow: '1 / 3' }}>
+              <CanvasCell delay={0.35} accent="bg-chart-2" title="Segmento de Clientes" items={[
+                "Dueños que buscan calidad y servicios personalizados",
+                "Personas interesadas en el bienestar animal",
+                "Nuevos dueños que necesitan orientación",
+                "Clientes urbanos de CABA (Palermo y Recoleta)",
+              ]} />
+            </div>
+          </div>
+
+          {/* Bottom row — Costos & Ingresos */}
+          <div className="grid grid-cols-2 gap-2 mt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="rounded-xl p-3"
+              style={{ background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}
+            >
+              <h4 className="font-semibold text-white text-[11px] mb-2">Estructura de Costos</h4>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                {["Marketing orgánico y pagado", "Sueldos y capacitación", "Logística e inventario", "Alquiler y mantenimiento", "Plataforma digital"].map(t => (
+                  <li key={t} className="text-[10px] text-white/65 flex items-center gap-1">
+                    <span className="text-primary">·</span>{t}
                   </li>
                 ))}
               </ul>
-            </div>
-          </motion.div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45 }}
+              className="rounded-xl p-3"
+              style={{ background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}
+            >
+              <h4 className="font-semibold text-white text-[11px] mb-2">Fuente de Ingresos</h4>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                {["Venta de productos", "Servicios de estética y salud", "Membresía HappyPaws Plus", "Suscripción cajas sorpresa", "Eventos y colaboraciones"].map(t => (
+                  <li key={t} className="text-[10px] text-white/65 flex items-center gap-1">
+                    <span className="text-primary">·</span>{t}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+
         </motion.div>
       </motion.div>
     </div>
