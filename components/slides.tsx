@@ -343,13 +343,52 @@ export function SlideValueProp() {
 // Slide 5: Business Model Canvas
 export function SlideCanvas() {
   const canvasItems = [
-    { section: "Socios Clave", items: ["Veterinarias", "Influencers", "Proveedores", "Organizadores eventos"], color: "bg-primary" },
-    { section: "Actividades Clave", items: ["Venta y asesoría", "Fidelización", "Marketing y eventos"], color: "bg-accent" },
-    { section: "Recursos Clave", items: ["Tienda y stock", "CRM/e-commerce", "Equipo", "Marca"], color: "bg-secondary" },
-    { section: "Propuesta de Valor", items: ["Cuidado integral en un solo lugar"], color: "bg-gradient-to-br from-primary to-accent", isCenter: true },
-    { section: "Relación Clientes", items: ["Asesoría", "Comunidad", "Membresía", "Soporte"], color: "bg-chart-3" },
-    { section: "Canales", items: ["Tienda física", "E-commerce", "Redes", "Eventos"], color: "bg-navy" },
-    { section: "Segmentos", items: ["Dueños que ven a su mascota como familia"], color: "bg-chart-2" },
+    { section: "Socios Clave", items: [
+      "Veterinarias y proveedores de servicios de salud (seguimiento de mascotas)",
+      "Tiendas de productos naturales (promociones cruzadas y eventos)",
+      "Influencers y expertos en mascotas (visibilidad de marca)",
+      "Proveedores de productos para mascotas (alimentos, juguetes, accesorios y productos de calidad)",
+    ], color: "bg-primary" },
+    { section: "Actividades Clave", items: [
+      "Marketing y promoción (redes sociales, influencers y eventos)",
+      "Gestión de la experiencia del cliente",
+      "Desarrollo y mejora de los programas de fidelización",
+      "Gestión del inventario y entrega puntual de las suscripciones",
+    ], color: "bg-accent" },
+    { section: "Recursos Clave", items: [
+      "Personal especializado",
+      "Infraestructura física y digital (tiendas, plataforma online y CRM con datos del cliente)",
+      "Red de proveedores de productos de alta calidad",
+      "Alianzas estratégicas (veterinarias y tiendas naturales)",
+      "Marca \"HappyPaws\"",
+    ], color: "bg-secondary" },
+    { section: "Propuesta de Valor", items: [
+      "Cuidado integral de las mascotas en un solo lugar, entorno amigable y profesional",
+      "Amplia variedad de productos de calidad: alimentos saludables y accesorios personalizados",
+      "Servicios de estética y cuidado de la salud para mascotas",
+      "Asesoramiento especializado del personal capacitado",
+      "Membresía \"HappyPaws Plus\": descuentos exclusivos, servicios personalizados y recompensas",
+      "Suscripción mensual de cajas sorpresa personalizadas",
+    ], color: "bg-gradient-to-br from-primary to-accent", isCenter: true },
+    { section: "Relación con Clientes", items: [
+      "Atención personalizada y soporte continuo",
+      "Fidelización con \"HappyPaws Plus\" y beneficios exclusivos",
+      "Eventos exclusivos para miembros y boletines informativos",
+      "Cajas sorpresa que mejoran la experiencia y la retención",
+      "Sentido de comunidad y pertenencia",
+    ], color: "bg-chart-3" },
+    { section: "Canales", items: [
+      "Tiendas físicas (San Telmo y Recoleta): exploración y asesoramiento",
+      "Sucursal Online (e-commerce): compra y suscripción desde cualquier lugar",
+      "Redes sociales y marketing digital",
+      "Eventos locales: \"Días de Adopción\" y talleres de cuidado",
+    ], color: "bg-navy" },
+    { section: "Segmento de Clientes", items: [
+      "Dueños de mascotas que buscan productos de calidad y servicios personalizados",
+      "Personas interesadas en el bienestar animal",
+      "Nuevos dueños que necesitan orientación sobre el cuidado adecuado",
+      "Clientes urbanos de CABA (Palermo y Recoleta) que valoran la conveniencia",
+    ], color: "bg-chart-2" },
   ]
 
   return (
@@ -411,11 +450,34 @@ export function SlideCanvas() {
           >
             <div className="glass rounded-2xl p-4">
               <h4 className="font-semibold text-white text-sm mb-2">Estructura de Costos</h4>
-              <p className="text-xs text-white/60">Inventario · Personal · Alquiler · Marketing · Tecnología</p>
+              <ul className="space-y-1">
+                {[
+                  "Marketing: orgánico (eventos, comunidad, referidos) y pagado (campañas en redes, influencers)",
+                  "Sueldos y capacitación del personal",
+                  "Logística e inventario",
+                  "Alquiler y mantenimiento de la tienda física",
+                  "Desarrollo y mantenimiento de la plataforma digital",
+                ].map(t => (
+                  <li key={t} className="text-xs text-white/70 flex items-start gap-2">
+                    <span className="text-primary mt-0.5">•</span>{t}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="glass rounded-2xl p-4">
-              <h4 className="font-semibold text-white text-sm mb-2">Fuentes de Ingresos</h4>
-              <p className="text-xs text-white/60">Venta productos · Servicios · Membresías · Eventos</p>
+              <h4 className="font-semibold text-white text-sm mb-2">Fuente de Ingresos</h4>
+              <ul className="space-y-1">
+                {[
+                  "Venta de productos (alimentos y accesorios): fuente principal",
+                  "Servicios de estética y cuidado de la salud",
+                  "Ingresos recurrentes: membresía \"HappyPaws Plus\" y suscripción de cajas sorpresa",
+                  "Eventos promocionales y colaboraciones con empresas del sector",
+                ].map(t => (
+                  <li key={t} className="text-xs text-white/70 flex items-start gap-2">
+                    <span className="text-primary mt-0.5">•</span>{t}
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         </motion.div>
