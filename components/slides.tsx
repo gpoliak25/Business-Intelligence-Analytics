@@ -341,14 +341,14 @@ export function SlideValueProp() {
 }
 
 // Slide 5: Business Model Canvas
-const cellStyle = { background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '12px', padding: '14px 16px', height: '100%', boxSizing: 'border-box' as const }
-const pvStyle = { background: 'linear-gradient(155deg, var(--primary) 0%, #c97a4a 55%, var(--accent) 100%)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '12px', padding: '14px 16px', height: '100%', boxSizing: 'border-box' as const }
+const cellStyle = { background: 'rgba(255,255,255,0.10)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '20px', padding: '22px 20px', height: '100%', boxSizing: 'border-box' as const }
+const pvStyle = { background: 'linear-gradient(155deg, var(--primary) 0%, #c97a4a 55%, var(--accent) 100%)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '20px', padding: '22px 20px', height: '100%', boxSizing: 'border-box' as const }
 
 function BMCItems({ items, color = 'var(--primary)' }: { items: string[]; color?: string }) {
   return (
-    <ul className="mt-2 space-y-1.5">
+    <ul className="mt-3 space-y-2">
       {items.map(t => (
-        <li key={t} className="text-xs text-white/70 flex items-start gap-1.5 leading-snug">
+        <li key={t} className="text-xs text-white/75 flex items-start gap-2 leading-snug">
           <span className="shrink-0 mt-px" style={{ color }}>·</span>{t}
         </li>
       ))}
@@ -383,14 +383,14 @@ export function SlideCanvas() {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr 1.15fr 1fr 1fr',
               gridTemplateRows: '1fr 1fr',
-              gap: '10px',
-              height: '520px',
+              gap: '14px',
+              height: '610px',
             }}
           >
             {/* Socios Clave — col 1, rows 1-2 */}
             <div style={{ ...cellStyle, gridColumn: '1', gridRow: '1 / 3' }}>
               <div className="w-5 h-0.5 rounded-full mb-2 bg-primary" />
-              <p className="font-semibold text-white text-sm">Socios Clave</p>
+              <p className="font-semibold text-white text-base">Socios Clave</p>
               <BMCItems color="var(--primary)" items={[
                 "Veterinarias y proveedores de servicios de salud",
                 "Tiendas de productos naturales (promociones cruzadas)",
@@ -402,7 +402,7 @@ export function SlideCanvas() {
             {/* Actividades Clave — col 2, row 1 */}
             <div style={{ ...cellStyle, gridColumn: '2', gridRow: '1' }}>
               <div className="w-5 h-0.5 rounded-full mb-2 bg-accent" />
-              <p className="font-semibold text-white text-sm">Actividades Clave</p>
+              <p className="font-semibold text-white text-base">Actividades Clave</p>
               <BMCItems color="var(--accent)" items={[
                 "Marketing y promoción (redes, influencers, eventos)",
                 "Gestión de la experiencia del cliente",
@@ -414,7 +414,7 @@ export function SlideCanvas() {
             {/* Recursos Clave — col 2, row 2 */}
             <div style={{ ...cellStyle, gridColumn: '2', gridRow: '2' }}>
               <div className="w-5 h-0.5 rounded-full mb-2" style={{ background: '#6b7a99' }} />
-              <p className="font-semibold text-white text-sm">Recursos Clave</p>
+              <p className="font-semibold text-white text-base">Recursos Clave</p>
               <BMCItems color="#6b7a99" items={[
                 "Personal especializado",
                 "Infraestructura física y digital (CRM, e-commerce)",
@@ -426,7 +426,7 @@ export function SlideCanvas() {
             {/* Propuesta de Valor — col 3, rows 1-2 */}
             <div style={{ ...pvStyle, gridColumn: '3', gridRow: '1 / 3', display: 'flex', flexDirection: 'column' }}>
               <div className="w-5 h-0.5 rounded-full mb-2 bg-white/50" />
-              <p className="font-semibold text-white text-[11px] mb-2">Propuesta de Valor</p>
+              <p className="font-semibold text-white text-base mb-2">Propuesta de Valor</p>
               <ul className="flex-1 flex flex-col justify-around">
                 {[
                   "Cuidado integral en un solo lugar, entorno amigable y profesional",
@@ -446,7 +446,7 @@ export function SlideCanvas() {
             {/* Relación con Clientes — col 4, row 1 */}
             <div style={{ ...cellStyle, gridColumn: '4', gridRow: '1' }}>
               <div className="w-5 h-0.5 rounded-full mb-2" style={{ background: 'var(--chart-3)' }} />
-              <p className="font-semibold text-white text-sm">Relación con Clientes</p>
+              <p className="font-semibold text-white text-base">Relación con Clientes</p>
               <BMCItems color="var(--chart-3)" items={[
                 "Atención personalizada y soporte continuo",
                 "Fidelización con HappyPaws Plus",
@@ -459,7 +459,7 @@ export function SlideCanvas() {
             {/* Canales — col 4, row 2 */}
             <div style={{ ...cellStyle, gridColumn: '4', gridRow: '2' }}>
               <div className="w-5 h-0.5 rounded-full mb-2 bg-navy" />
-              <p className="font-semibold text-white text-sm">Canales</p>
+              <p className="font-semibold text-white text-base">Canales</p>
               <BMCItems color="#3d405b" items={[
                 "Tiendas físicas (San Telmo y Recoleta)",
                 "E-commerce: compra y suscripción online",
@@ -471,7 +471,7 @@ export function SlideCanvas() {
             {/* Segmento de Clientes — col 5, rows 1-2 */}
             <div style={{ ...cellStyle, gridColumn: '5', gridRow: '1 / 3' }}>
               <div className="w-5 h-0.5 rounded-full mb-2" style={{ background: 'var(--chart-2)' }} />
-              <p className="font-semibold text-white text-sm">Segmento de Clientes</p>
+              <p className="font-semibold text-white text-base">Segmento de Clientes</p>
               <BMCItems color="var(--chart-2)" items={[
                 "Dueños que buscan calidad y servicios personalizados",
                 "Personas interesadas en el bienestar animal",
@@ -484,7 +484,7 @@ export function SlideCanvas() {
           {/* Costos & Ingresos */}
           <div className="grid grid-cols-2 gap-2">
             <motion.div variants={itemVariants} style={{ ...cellStyle, height: 'auto' }}>
-              <p className="font-semibold text-white text-[11px] mb-1">Estructura de Costos</p>
+              <p className="font-semibold text-white text-sm mb-1.5">Estructura de Costos</p>
               <div className="flex flex-wrap gap-x-4 gap-y-0.5">
                 {["Marketing orgánico y pagado", "Sueldos y capacitación", "Logística e inventario", "Alquiler y mantenimiento", "Plataforma digital"].map(t => (
                   <span key={t} className="text-[10px] text-white/60 flex items-center gap-1"><span className="text-primary">·</span>{t}</span>
@@ -492,7 +492,7 @@ export function SlideCanvas() {
               </div>
             </motion.div>
             <motion.div variants={itemVariants} style={{ ...cellStyle, height: 'auto' }}>
-              <p className="font-semibold text-white text-[11px] mb-1">Fuente de Ingresos</p>
+              <p className="font-semibold text-white text-sm mb-1.5">Fuente de Ingresos</p>
               <div className="flex flex-wrap gap-x-4 gap-y-0.5">
                 {["Venta de productos", "Servicios de estética y salud", "Membresía HappyPaws Plus", "Suscripción cajas sorpresa", "Eventos y colaboraciones"].map(t => (
                   <span key={t} className="text-[10px] text-white/60 flex items-center gap-1"><span className="text-primary">·</span>{t}</span>
