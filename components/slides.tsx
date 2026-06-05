@@ -347,7 +347,7 @@ function BMCCell({ title, items, accentColor, delay }: { title: string; items: s
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-xl p-3 flex flex-col"
+      className="rounded-xl p-3 flex flex-col h-full"
       style={{ background: 'rgba(255,255,255,0.07)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.12)' }}
     >
       <div className="w-5 h-0.5 rounded-full mb-2" style={{ background: accentColor }} />
@@ -385,7 +385,7 @@ export function SlideCanvas() {
         <motion.div variants={itemVariants} className="flex flex-col gap-2 flex-1 max-w-7xl mx-auto w-full">
 
           {/* Top 5 columns */}
-          <div className="flex gap-2 flex-1 items-start">
+          <div className="flex gap-2 flex-1">
 
             {/* Col 1: Socios Clave — full height */}
             <div className="flex-1">
@@ -419,7 +419,7 @@ export function SlideCanvas() {
 
             {/* Col 3: Propuesta de Valor — centro destacado */}
             <motion.div
-              className="flex-[1.15] rounded-xl p-4 flex flex-col"
+              className="flex-[1.15] rounded-xl p-4 flex flex-col h-full self-stretch"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 }}
@@ -430,7 +430,7 @@ export function SlideCanvas() {
             >
               <div className="w-5 h-0.5 rounded-full bg-white/50 mb-2" />
               <p className="font-semibold text-white text-[11px] mb-3 leading-tight">Propuesta de Valor</p>
-              <ul className="space-y-1.5 flex-1">
+              <ul className="flex flex-col justify-between flex-1">
                 {[
                   "Cuidado integral en un solo lugar, entorno amigable y profesional",
                   "Amplia variedad de productos de calidad y accesorios personalizados",
