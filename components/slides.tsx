@@ -310,7 +310,7 @@ export function SlideValueProp() {
             variants={itemVariants}
             className="font-serif text-xl sm:text-2xl text-white/60 mb-16 italic"
           >
-            {'"'}Un único lugar para el cuidado integral de la mascota.{'"'}
+            {'"'}Un único lugar para el cuidado integral de la mascota{'"'}
           </motion.p>
 
           <div className="grid md:grid-cols-3 gap-6">
