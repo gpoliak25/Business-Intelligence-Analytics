@@ -133,7 +133,7 @@ export function SlideWhy() {
             variants={itemVariants}
             className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-12 leading-tight"
           >
-            {'"'}La mascota es parte de la familia.{'"'}
+            {'"'}La mascota es parte de la familia{'"'}
           </motion.blockquote>
 
           <motion.p 
