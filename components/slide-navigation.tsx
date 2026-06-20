@@ -20,18 +20,20 @@ import {
 } from "lucide-react"
 
 const slides = [
-  { id: 0, title: "Inicio", icon: Home },
-  { id: 1, title: "El Porqué", icon: Heart },
-  { id: 2, title: "El Conflicto", icon: Target },
-  { id: 3, title: "Propuesta de Valor", icon: Lightbulb },
-  { id: 4, title: "Business Model Canvas", icon: LayoutGrid },
-  { id: 5, title: "Arco del Cliente", icon: Users },
-  { id: 6, title: "Punto de Inflexión", icon: TrendingUp },
-  { id: 7, title: "La Prueba", icon: BarChart3 },
-  { id: 8, title: "Los 3 KPIs", icon: Database },
-  { id: 9, title: "Ciclo de Vida", icon: PieChart },
-  { id: 10, title: "Cierre Medible", icon: PieChart },
-  { id: 11, title: "Conclusión", icon: Heart },
+  { id: 0,  title: "Inicio",                icon: Home },
+  { id: 1,  title: "El Porqué",             icon: Heart },
+  { id: 2,  title: "El Conflicto",          icon: Target },
+  { id: 3,  title: "Propuesta de Valor",    icon: Lightbulb },
+  { id: 4,  title: "Business Model Canvas", icon: LayoutGrid },
+  { id: 5,  title: "Arco del Cliente",      icon: Users },
+  { id: 6,  title: "Punto de Inflexión",    icon: TrendingUp },
+  { id: 7,  title: "La Prueba",             icon: BarChart3 },
+  { id: 8,  title: "Los 3 KPIs",            icon: Database },
+  { id: 9,  title: "Dashboard",             icon: PieChart },
+  { id: 10, title: "Ciclo de Vida",         icon: PieChart },
+  { id: 11, title: "Cierre Medible",        icon: PieChart },
+  { id: 12, title: "Análisis Final",        icon: Target },
+  { id: 13, title: "Conclusión",            icon: Heart },
 ]
 
 export function SlideNavigation({

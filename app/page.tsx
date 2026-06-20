@@ -13,9 +13,11 @@ import {
   SlideTurningPoint,
   SlideMetrics,
   SlideKPIs,
+  SlideDashboard,
   SlideLifecycle,
   SlideClose,
   SlideConclusion,
+  SlideCierre,
 } from "@/components/slides"
 
 const slideComponents = [
@@ -28,8 +30,10 @@ const slideComponents = [
   SlideTurningPoint,
   SlideMetrics,
   SlideKPIs,
+  SlideDashboard,
   SlideLifecycle,
   SlideClose,
+  SlideCierre,
   SlideConclusion,
 ]
 
@@ -41,7 +45,7 @@ export default function PresentationPage() {
   return (
     <main className="min-h-screen bg-background overflow-hidden">
       <SlideNavigation currentSlide={currentSlide} setCurrentSlide={setCurrentSlide} />
-      
+
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide}
