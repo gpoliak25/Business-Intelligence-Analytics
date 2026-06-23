@@ -717,15 +717,7 @@ export function SlideMetrics() {
 // Slide 9: KPIs
 export function SlideKPIs() {
   const kpis = [
-    { 
-      name: "CAC", 
-      fullName: "Costo de Adquisición", 
-      value: "$12", 
-      description: "Por cada nuevo cliente",
-      icon: Target,
-      color: "from-primary to-warm-dark"
-    },
-    { 
+    {
       name: "CRR", 
       fullName: "Customer Retention Rate", 
       value: "52,3%",
@@ -769,21 +761,21 @@ export function SlideKPIs() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4"
             >
               <Target className="w-4 h-4 text-primary" />
-              <span className="text-xs tracking-widest uppercase text-white/80">Los 4 KPIs Estratégicos</span>
+              <span className="text-xs tracking-widest uppercase text-white/80">Los 3 KPIs Estratégicos</span>
             </motion.div>
             <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white">
               Métricas que <span className="text-gradient">importan</span>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-5">
+          <div className="grid md:grid-cols-3 gap-6">
             {kpis.map((kpi, idx) => (
               <motion.div
                 key={kpi.name}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + idx * 0.15 }}
-                className="glass rounded-3xl p-6 text-center hover:bg-white/15 transition-all group"
+                className="glass rounded-3xl p-8 text-center hover:bg-white/15 transition-all group"
               >
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${kpi.color} flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
                   <kpi.icon className="w-8 h-8 text-white" />
